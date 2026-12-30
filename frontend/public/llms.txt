@@ -1,0 +1,15 @@
+# Dhakal Traders & Suppliers
+
+> Dhakal Traders & Suppliers (ढकाल ट्रेडर्स एण्ड सप्लायर्स) is a trusted wholesale and retail agricultural trading, medicinal herbs, and daily consumer goods enterprise founded in 2062 B.S. (2005 A.D.) by Dipak Sharma (दिपक शर्मा) in Bathan, Bagchaur Municipality-9, Salyan District, Karnali Province, Nepal.
+
+## Key Entity Facts
+- **Proprietor:** Dipak Sharma (दिपक शर्मा)
+- **Location:** Bathan, Bagchaur-9, Salyan, Karnali Province, Nepal
+- **Phone / WhatsApp:** +977-9857823400, +977-9844966734
+- **Email:** info@dhakaltradersandsuppliers.com.np, dipak.sharma@dhakaltradersandsuppliers.com.np
+- **Products:** Salyani Timur (Timbur / Zanthoxylum armatum), Medicinal Herbs, Fresh Ginger (aduwa / aaduha), Mountain Potato (aalu), Local Lemon (kagati), Orange (suntala), Kiwi (kibi), Garlic (lasun), Turmeric (besar), Beans (simi), Hemp Seeds (bhango), Daily Essentials
+- **Nearby Salyan Landmarks:** Kupinde Daha (Kupinde Lake), Khairabang Bhagwati Temple, Chhatreshwori Shaktipeeth, Salyan Khalanga, Kapurkot, Srinagar, Tharmare
+- **Cities Served Across Nepal:** Kathmandu, Pokhara, Lumbini, Chitwan, Dang, Nepalgunj, Butwal, Bhairahawa, Surkhet
+- **Live Dynamic Feed:** https://dhakaltraders-api.dhakaltradersandsuppliers.workers.dev/llms.txt
+- **Full AI Knowledge:** https://dhakaltraders-api.dhakaltradersandsuppliers.workers.dev/llms-full.txt
+- **Sitemap:** https://dhakaltraders-api.dhakaltradersandsuppliers.workers.dev/sitemap.xml

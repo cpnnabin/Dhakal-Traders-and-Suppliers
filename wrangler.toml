@@ -1,0 +1,15 @@
+name = "task-manager-api"
+main = "worker/src/index.js"
+compatibility_date = "2026-06-30"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "task-manager-db"
+database_id = "be2429eb-1bb4-428c-94e2-8a7c7fbd5293"
+
+[observability]
+enabled = true
+
+[vars]
+JWT_SECRET = "super-secret-dev-key-change-me"
+JWT_EXPIRES_IN = "7d"

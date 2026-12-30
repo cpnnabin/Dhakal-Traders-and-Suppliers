@@ -1,0 +1,108 @@
+{
+  "info": {
+    "name": "Dhakal Traders — Full-Phase Inventory API (Express + SQLite)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Ported from inventory_management-main Django DRF Postman collection, wired to http://localhost:5002."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5002" },
+    { "key": "token", "value": "" },
+    { "key": "refreshToken", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Admin\",\n  \"email\": \"admin@example.com\",\n  \"password\": \"password123\"\n}" }
+          }
+        },
+        {
+          "name": "Login (saves JWT)",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "const json = pm.response.json();",
+                "if (json.token) pm.collectionVariables.set('token', json.token);",
+                "if (json.refresh) pm.collectionVariables.set('refreshToken', json.refresh);"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"cpanel_test@example.com\",\n  \"password\": \"password123\"\n}" }
+          }
+        },
+        {
+          "name": "Refresh Access Token",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/token/refresh",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"refresh\": \"{{refreshToken}}\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inventory",
+      "item": [
+        { "name": "Dashboard Summary", "request": { "method": "GET", "url": "{{baseUrl}}/api/inventory/summary" } },
+        { "name": "List Categories (Public)", "request": { "method": "GET", "url": "{{baseUrl}}/api/inventory/categories/public" } },
+        { "name": "List Products (Search/Filter)", "request": { "method": "GET", "url": "{{baseUrl}}/api/inventory/products?search=Timur" } },
+        { "name": "Export Products CSV", "request": { "method": "GET", "url": "{{baseUrl}}/api/inventory/products/export" } },
+        {
+          "name": "Preview Sale Order",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/inventory/orders/preview",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"order_type\": \"sale\",\n  \"items\": [{ \"product_id\": 2, \"quantity\": 2 }]\n}" }
+          }
+        },
+        {
+          "name": "Place Guest Sale Order",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/inventory/orders",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"order_type\": \"sale\",\n  \"customerName\": \"Walk-in Buyer\",\n  \"customerPhone\": \"9800000000\",\n  \"items\": [{ \"product_id\": 2, \"quantity\": 2 }]\n}" }
+          }
+        },
+        {
+          "name": "Place Purchase Restock Order (JWT)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/inventory/orders",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"order_type\": \"purchase\",\n  \"supplier_id\": 1,\n  \"items\": [{ \"product_id\": 2, \"quantity\": 50, \"price\": 950 }]\n}" }
+          }
+        },
+        { "name": "List Orders", "request": { "method": "GET", "url": "{{baseUrl}}/api/inventory/orders" } },
+        { "name": "Export Orders CSV", "request": { "method": "GET", "url": "{{baseUrl}}/api/inventory/orders/export" } },
+        {
+          "name": "Update Order",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/inventory/orders/1",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"completed\",\n  \"notes\": \"Delivered via Bagchaur dispatch\"\n}" }
+          }
+        },
+        { "name": "Delete Order & Restore Stock", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/inventory/orders/1?restoreStock=true" } }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 const bcrypt = require('bcryptjs');
-const { generateToken } = require('../services/tokenService');
+const { generateToken, generateRefreshToken, verifyToken } = require('../services/tokenService');
 const asyncHandler = require('../utils/asyncHandler');
 const AppError = require('../utils/AppError');
 const {
@@ -11,9 +11,10 @@ const {
 
 /**
  * POST /api/auth/register
+ * Admin-only: creates a staff user by default. Public registration is closed.
  */
 const register = asyncHandler(async (req, res) => {
-  const { name, email, password } = req.body;
+  const { name, email, password, role } = req.body;
 
   const userExists = findUserByEmail(email);
   if (userExists) {
@@ -31,18 +32,23 @@ const register = asyncHandler(async (req, res) => {
     name,
     email,
     password: hashedPassword,
+    role: role || 'staff',
     createdAt: new Date().toISOString(),
   });
 
   const token = generateToken(user.id);
+  const refresh = generateRefreshToken(user.id);
 
   res.status(201).json({
     success: true,
     token,
+    access: token,
+    refresh,
     user: {
       id: user.id,
       name: user.name,
       email: user.email,
+      role: user.role,
     },
   });
 });
@@ -70,14 +76,18 @@ const login = asyncHandler(async (req, res) => {
   }
 
   const token = generateToken(user.id);
+  const refresh = generateRefreshToken(user.id);
 
   res.json({
     success: true,
     token,
+    access: token,
+    refresh,
     user: {
       id: user.id,
       name: user.name,
       email: user.email,
+      role: user.role,
     },
   });
 });
@@ -98,6 +108,7 @@ const getMe = asyncHandler(async (req, res) => {
       id: user.id,
       name: user.name,
       email: user.email,
+      role: user.role,
     },
   });
 });
@@ -140,4 +151,29 @@ const updateMe = asyncHandler(async (req, res, next) => {
   });
 });
 
-module.exports = { register, login, getMe, updateMe };
+/**
+ * POST /api/token/refresh  &  POST /api/auth/refresh
+ * Mirrors SimpleJWT TokenRefreshView from inventory_management-main.
+ */
+const refreshAccessToken = asyncHandler(async (req, res) => {
+  const { refresh } = req.body || {};
+  if (!refresh) {
+    return res.status(400).json({ success: false, message: 'Refresh token is required' });
+  }
+  try {
+    const decoded = verifyToken(refresh);
+    if (decoded.type !== 'refresh') {
+      return res.status(401).json({ success: false, message: 'Invalid refresh token type' });
+    }
+    const user = findUserById(decoded.id);
+    if (!user) {
+      return res.status(401).json({ success: false, message: 'User not found' });
+    }
+    const token = generateToken(user.id);
+    res.json({ success: true, token, access: token });
+  } catch {
+    return res.status(401).json({ success: false, message: 'Invalid or expired refresh token' });
+  }
+});
+
+module.exports = { register, login, refreshAccessToken, getMe, updateMe };

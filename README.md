@@ -1,6 +1,6 @@
-# Task Manager — Node.js Express + Flutter (MVVM)
+# Task Manager — Node.js Express + Flutter + React (MVVM)
 
-A full-stack task-manager demo with a **Node.js/Express REST API backend** and a **Flutter mobile app** built in **MVVM architecture**, wired together with JWT authentication.
+A full-stack task-manager demo with a **Node.js/Express REST API backend** and two **MVVM frontends** (Flutter + React), wired together with JWT authentication.
 
 ```
 integrations/
@@ -26,6 +26,32 @@ integrations/
 │   ├── test/
 │   ├── pubspec.yaml
 │   └── ...
+├── frontend/                # React web app (MVVM)
+│   └── src/
+│       ├── app.jsx                  # Root router
+│       ├── main.jsx                 # DI entry point
+│       ├── core/
+│       │   ├── constants/appConstants.jsx      # baseUrl + API endpoints
+│       │   └── network/
+│       │       ├── apiClient.jsx               # fetch wrapper + JWT header + typed exceptions
+│       │       └── appException.jsx            # AppException / FetchData / BadRequest / Unauthorised
+│       ├── Data/
+│       │   ├── models/
+│       │   │   ├── taskModel.jsx               # TaskModel (fromJson/toJson/copyWith)
+│       │   │   └── userModel.jsx               # UserModel, AuthResponse
+│       │   └── repositories/
+│       │       ├── authRepository.jsx          # Abstract contract
+│       │       ├── authRepositoryImpl.jsx      # Express-backed + localStorage
+│       │       ├── taskRepository.jsx          # Abstract contract
+│       │       └── taskRepositoryImpl.jsx      # Express-backed implementation
+│       └── presentation/
+│           ├── viewmodels/
+│           │   ├── baseViewModel.jsx           # BaseViewModel + useViewModel hook
+│           │   ├── authViewModel.jsx           # login/register/logout/profile
+│           │   └── taskViewModel.jsx           # CRUD + derived stats
+│           ├── screens/                        # splash, login, register, home, profile
+│           ├── widgets/                        # customButton, customTextField, taskItem
+│           └── routes/appRoutes.jsx            # Named route table
 ├── INTEGRATION.md           # How frontend ↔ backend connect
 ├── API_DOCS.md              # REST API reference
 └── README.md                # this file
@@ -38,9 +64,10 @@ integrations/
 - **Authentication**: Register, login, JWT-based sessions, `/auth/me` profile
 - **Tasks**: Create, list, toggle complete, update, delete
 - **MVVM (Flutter)**: Clean separation — View (UI) ←→ ViewModel (state) ←→ Repository (data) ←→ API Client (network)
-- **Token persistence**: JWT stored in `SharedPreferences`, restored on app relaunch
-- **Error handling**: Typed exceptions on the Dart side; consistent JSON errors on the Node side
-- **Validation**: `express-validator` on backend; form validation in Flutter
+- **MVVM (React)**: View (screens/widgets) ←→ ViewModel (state) ←→ Repository (data) ←→ ApiClient (network)
+- **Token persistence**: JWT stored in `SharedPreferences` (Flutter) / `localStorage` (React), restored on app relaunch
+- **Error handling**: Typed exceptions on both frontends; consistent JSON errors on the Node side
+- **Validation**: `express-validator` on backend; form validation in Flutter and React
 
 ---
 
@@ -76,6 +103,20 @@ flutter run               # Android emulator / iOS simulator / device
 > - Android **emulator**: `http://10.0.2.2:5001`  (default)
 > - iOS **simulator**:   `http://localhost:5001`
 > - Physical device:     use your computer's LAN IP, e.g. `http://192.168.x.x:5001`
+
+Make sure the backend is running before launching the app.
+
+### 2b. React web app (MVVM)
+
+```bash
+cd frontend
+npm install          # or: npm install react react-dom
+npm run dev          # vite dev server (or your preferred bundler)
+```
+
+> **Important:** The API base URL is configured in
+> `frontend/src/core/constants/appConstants.jsx`.
+> Default: `http://10.0.2.2:5001` — update to your running Express server URL.
 
 Make sure the backend is running before launching the app.
 
@@ -118,6 +159,24 @@ View (Screen)  →  ViewModel (ChangeNotifier)  →  Repository  →  ApiClient 
 
 State management: **Provider** (`ChangeNotifierProvider`).
 
+### React (MVVM)
+
+```text
+View (Screen/Widget)  →  ViewModel (useViewModel hook)  →  Repository  →  ApiClient  →  REST API
+```
+
+- `presentation/viewmodels/` — `AuthViewModel`, `TaskViewModel` (hold UI state, `isLoading`, `error`)
+- `presentation/screens/` — `LoginScreen`, `RegisterScreen`, `HomeScreen`, `SplashScreen`, `ProfileScreen`
+- `presentation/widgets/` — `CustomButton`, `CustomTextField`, `TaskItem`
+- `Data/repositories/` — `AuthRepositoryImpl`, `TaskRepositoryImpl` (implement abstract repos)
+- `core/network/apiClient.jsx` — attaches Bearer token, throws typed exceptions
+
+State management: Custom observer pattern (`subscribe`/`notify`) wired to React via `useViewModel` hook.
+
+Networking: native `fetch`.
+
+Local storage: `localStorage`.
+
 ---
 
 ## Tech Stack
@@ -127,9 +186,10 @@ State management: **Provider** (`ChangeNotifierProvider`).
 | Backend | Node.js, Express, JWT (jsonwebtoken), bcryptjs, express-validator, CORS, Morgan |
 | Database | In-memory store (default) — optional MongoDB via Mongoose |
 | Frontend | Flutter, Dart |
-| State mgmt | Provider |
-| Networking | http |
-| Local storage | shared_preferences |
+| Frontend | React, JSX |
+| State mgmt | Provider (Flutter) / custom observer + `useViewModel` hook (React) |
+| Networking | `http` (Flutter) / `fetch` (React) |
+| Local storage | `shared_preferences` (Flutter) / `localStorage` (React) |
 | Date formatting | intl |
 
 ---
@@ -145,6 +205,10 @@ Flutter (`flutter_app/`):
 - `flutter build apk --debug` — build debug APK
 - `flutter analyze` — lint
 - `flutter test` — run tests
+
+React (`frontend/`):
+- `npm install` — install dependencies
+- `npm run dev` — start dev server (Vite) — adjust per your bundler setup
 
 ---
 

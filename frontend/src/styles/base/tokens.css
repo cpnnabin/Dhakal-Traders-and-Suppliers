@@ -1,0 +1,293 @@
+/* ==========================================================================
+   Dhakal Traders & Suppliers — GSS-Inspired Editorial Design System
+   Academic Navy (#003371) + Bright Cyan (#00b4d8) + Newsreader Serif +
+   Public Sans body. Strictly scoped under `.dt-app`.
+   ========================================================================== */
+
+.dt-app {
+  /* Palette (inspired by gss.edu.np) */
+  --gss-navy: #003371;
+  --gss-navy-hover: #00285a;
+  --gss-navy-deep: #001e49;
+  --gss-ink: #0b2b4a;
+  --gss-ink-dark: #0b2540;
+  --gss-cyan: #00b4d8;
+  --gss-cyan-hover: #0096c7;
+  --gss-sky-soft: rgba(0, 180, 216, 0.1);
+  --gss-sky-text: #0a4da2;
+  --gss-sky-light: #7dd3fc;
+  --gss-sky-pale: #bae6fd;
+  --gss-social: #123e7c;
+
+  --gss-white: #ffffff;
+  --gss-slate-50: #f8fafc;
+  --gss-slate-100: #f1f5f9;
+  --gss-slate-200: #e2e8f0;
+  --gss-slate-500: #64748b;
+  --gss-slate-600: #475569;
+  --gss-muted: #5a6f93;
+
+  /* Typography */
+  --gss-serif: 'Newsreader', 'Mukta', Georgia, serif;
+  --gss-sans: 'Public Sans', 'Mukta', system-ui, -apple-system, sans-serif;
+
+  /* Rhythm */
+  --gss-header-h: 80px;
+  --gss-max-w: 1240px;
+  --gss-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  font-family: var(--gss-sans);
+  color: var(--gss-ink-dark);
+  background: var(--gss-white);
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dt-app *,
+.dt-app *::before,
+.dt-app *::after {
+  box-sizing: border-box;
+}
+
+.dt-app a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.dt-app img {
+  display: block;
+  max-width: 100%;
+}
+
+.dt-app button,
+.dt-app input,
+.dt-app select,
+.dt-app textarea {
+  font-family: inherit;
+}
+
+.dt-app section[id] {
+  scroll-margin-top: calc(var(--gss-header-h) + 12px);
+}
+
+.gss-container {
+  width: 100%;
+  max-width: var(--gss-max-w);
+  margin: 0 auto;
+  padding-inline: 24px;
+}
+
+/* Reveal helper */
+.dt-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s var(--gss-ease), transform 0.65s var(--gss-ease);
+}
+
+.dt-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Alternating Sections */
+.gss-section {
+  padding: 96px 0;
+  position: relative;
+  background: var(--gss-white);
+}
+
+.gss-section--soft {
+  background: var(--gss-slate-50);
+  border-block: 1px solid var(--gss-slate-200);
+}
+
+.gss-section--navy {
+  background: linear-gradient(155deg, var(--gss-navy) 0%, var(--gss-navy-deep) 100%);
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.gss-section--navy::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  right: 8%;
+  width: 28%;
+  height: 120%;
+  background: rgba(56, 189, 248, 0.08);
+  transform: skewX(-12deg);
+  pointer-events: none;
+}
+
+/* Shared Section Headings */
+.gss-head {
+  max-width: 700px;
+  margin-bottom: 48px;
+}
+
+.gss-head--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.gss-eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gss-sky-text);
+  margin-bottom: 12px;
+}
+
+.gss-eyebrow--light {
+  color: var(--gss-sky-pale);
+}
+
+.gss-h2 {
+  margin: 0 0 14px;
+  font-family: var(--gss-serif);
+  font-size: clamp(30px, 3.8vw, 46px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--gss-navy);
+}
+
+.gss-h2--light {
+  color: #ffffff;
+}
+
+.gss-sub {
+  margin: 0;
+  font-size: 16px;
+  color: var(--gss-slate-600);
+  line-height: 1.65;
+}
+
+.gss-sub--light {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Buttons */
+.gss-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 28px;
+  border-radius: 12px;
+  font-size: 14.5px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s var(--gss-ease), background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.gss-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.gss-btn--navy,
+.dt-app a.gss-btn--navy {
+  background: var(--gss-navy);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(0, 51, 113, 0.22);
+}
+
+.gss-btn--navy:hover:not(:disabled),
+.dt-app a.gss-btn--navy:hover:not(:disabled) {
+  background: var(--gss-navy-hover);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.gss-btn--white,
+.dt-app a.gss-btn--white {
+  background: #ffffff;
+  color: var(--gss-navy);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+}
+
+.gss-btn--white:hover:not(:disabled),
+.dt-app a.gss-btn--white:hover:not(:disabled) {
+  background: #f8fafc;
+  color: var(--gss-navy-deep);
+  transform: translateY(-2px);
+}
+
+.gss-btn--cyan,
+.dt-app a.gss-btn--cyan {
+  background: var(--gss-cyan);
+  color: #001e49;
+  box-shadow: 0 10px 24px rgba(0, 180, 216, 0.3);
+}
+
+.gss-btn--cyan:hover:not(:disabled),
+.dt-app a.gss-btn--cyan:hover:not(:disabled) {
+  background: var(--gss-cyan-hover);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.gss-btn--outline,
+.dt-app a.gss-btn--outline {
+  background: #ffffff;
+  color: var(--gss-navy);
+  border-color: var(--gss-slate-200);
+}
+
+.gss-btn--outline:hover:not(:disabled),
+.dt-app a.gss-btn--outline:hover:not(:disabled) {
+  border-color: var(--gss-navy);
+  background: var(--gss-slate-50);
+}
+
+.gss-btn--sm {
+  padding: 9px 16px;
+  font-size: 13px;
+  border-radius: 10px;
+}
+
+.gss-btn--pill {
+  border-radius: 999px;
+}
+
+/* Copy Button Primitive */
+.dt-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  max-width: 100%;
+  text-align: left;
+}
+
+.dt-copy-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dt-copy-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--gss-sky-soft);
+  color: var(--gss-sky-text);
+  flex-shrink: 0;
+}
+

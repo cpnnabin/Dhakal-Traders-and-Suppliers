@@ -8,6 +8,8 @@ All JSON bodies. Errors return:
 ```
 Validation errors return an `errors` array.
 
+Both frontends (Flutter `flutter_app/` and React `frontend/`) consume this same API through their respective `ApiClient` classes.
+
 ---
 
 ## Auth
@@ -138,3 +140,32 @@ Delete a task.
 | JWT_SECRET | super-secret-dev-key-change-me | **change in production** |
 | JWT_EXPIRES_IN | 7d | token expiry |
 | MONGODB_URI | (none) | optional; in-memory store used if omitted |
+
+---
+
+## Frontend consumption
+
+### Flutter (`flutter_app/`)
+
+The `ApiClient` class (`flutter_app/lib/core/network/api_client.dart`) wraps `http.Client` and:
+
+- Builds headers: `Content-Type: application/json`, `Accept: application/json`, plus `Authorization: Bearer <token>` from `SharedPreferences`
+- Executes GET / POST / PATCH / DELETE against `AppConstants.baseUrl`
+- Maps HTTP status codes to typed `AppException` subclasses
+- Extracts error messages from JSON error bodies
+
+Repositories (`AuthRepositoryImpl`, `TaskRepositoryImpl`) call `apiClient` methods and map responses to domain models (`TaskModel`, `UserModel`, `AuthResponse`).
+
+### React (`frontend/`)
+
+The `ApiClient` class (`frontend/src/core/network/apiClient.jsx`) wraps native `fetch` and:
+
+- Builds headers: `Content-Type: application/json`, `Accept: application/json`, plus `Authorization: Bearer <token>` from `localStorage`
+- Executes GET / POST / PATCH / DELETE against `AppConstants.baseUrl`
+- Maps HTTP status codes to typed `AppException` subclasses
+- Extracts error messages from JSON error bodies
+
+Repositories (`AuthRepositoryImpl`, `TaskRepositoryImpl`) call `apiClient` methods and map responses to domain models (`TaskModel`, `UserModel`, `AuthResponse`).
+
+Both frontends share the identical API contract — no backend changes are needed to support either one.
+

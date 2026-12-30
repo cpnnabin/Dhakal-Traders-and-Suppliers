@@ -23,6 +23,9 @@ const protect = (req, res, next) => {
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    if (decoded.type !== 'access') {
+      return next(new AppError('Not authorized, invalid token type', 401));
+    }
     const user = findUserById(decoded.id);
     if (!user) {
       return next(new AppError('User not found', 401));

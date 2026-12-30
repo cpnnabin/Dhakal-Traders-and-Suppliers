@@ -1,0 +1,189 @@
+/* ==========================================================================
+   Image Uploader (cPanel assets: logo, owner photo, product image)
+   ========================================================================== */
+.gss-image-uploader {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gss-upload-preview {
+  width: 160px;
+  height: 160px;
+  border-radius: 14px;
+  object-fit: cover;
+  background: var(--gss-slate-100);
+  border: 1px solid var(--gss-slate-200);
+  flex-shrink: 0;
+}
+
+.gss-upload-preview--empty {
+  width: 160px;
+  height: 160px;
+  border-radius: 14px;
+  background: var(--gss-slate-100);
+  border: 1px solid var(--gss-slate-200);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gss-slate-500);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   cPanel — Website Settings (logo + about owner)
+   ========================================================================== */
+.gss-cpanel-site-settings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.gss-site-settings-card {
+  border-radius: 16px;
+  border: 1px solid var(--gss-slate-200);
+  background: #ffffff;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+}
+
+.gss-site-settings-card h3 {
+  margin: 0 0 18px;
+  font-family: var(--gss-serif);
+  font-size: 21px;
+  color: var(--gss-navy);
+}
+
+.gss-site-preview {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 18px;
+  align-items: flex-start;
+}
+
+.gss-site-preview .gss-upload-preview {
+  width: 110px;
+  height: 110px;
+}
+
+.gss-site-preview-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gss-site-preview-info strong {
+  display: block;
+  color: var(--gss-navy);
+}
+
+.gss-site-preview-info span {
+  font-size: 13px;
+  color: var(--gss-slate-600);
+  white-space: pre-wrap;
+}
+
+.gss-image-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.gss-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--gss-slate-200);
+  background: var(--gss-slate-50);
+  color: var(--gss-ink-dark);
+  font-size: 14.5px;
+  font-family: inherit;
+  outline: none;
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* ==========================================================================
+   cPanel — Product Upload Page
+   ========================================================================== */
+.gss-product-upload {
+  max-width: 760px;
+}
+
+.gss-product-upload .gss-upload-preview {
+  width: 220px;
+  height: 220px;
+}
+
+.gss-pu-actions {
+  display: flex;
+  gap: 10;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+@media (max-width: 900px) {
+  .gss-cpanel-site-settings,
+  .gss-image-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Copy protection — only phone & email remain copyable
+   ========================================================================== */
+.no-copy {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+.no-copy,
+.no-copy * {
+  -webkit-touch-callout: none;
+}
+
+/* ==========================================================================
+   Owner image protection
+   ========================================================================== */
+.gss-owner-photo-wrap {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+.gss-owner-photo-wrap img {
+  draggable: false;
+}
+.gss-owner-watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(0, 51, 113, 0.18);
+  font-size: clamp(24px, 5vw, 64px);
+  font-weight: 900;
+  letter-spacing: 4px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.55;
+}
+.gss-owner-photo-wrap img {
+  z-index: 1;
+}
+
+/* Owner profile card layout */
+.gss-owner-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+@media (max-width: 900px) {
+  .gss-owner-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+

@@ -1,0 +1,140 @@
+/* ==========================================================================
+   Dynamic GSS-Inspired Motion, Depth & Micro-Interactions (`motion.css`)
+   Reusable across Home, About Us, Facilities, Shop, News & Events & Sub-Pages
+   ========================================================================== */
+
+@keyframes dtFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dtGlowPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.35); }
+  50% { box-shadow: 0 0 0 8px rgba(34, 211, 238, 0); }
+}
+
+@keyframes dtShimmerLine {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Smooth ambient grid texture + depth on deep-navy page heroes */
+.gss-prog-hero,
+.gss-photo-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.gss-prog-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 82% 24%, rgba(34, 211, 238, 0.16), transparent 44%),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 44px 44px, 44px 44px;
+  pointer-events: none;
+}
+
+.gss-prog-hero > .gss-container {
+  position: relative;
+  z-index: 2;
+  animation: dtFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Entrance choreography for shared cards & timeline rows */
+.sub-shell-card,
+.sub-kpi-tile,
+.sub-accent-card,
+.sub-timeline-row,
+.sub-staff-card,
+.sub-prod-card,
+.chair-full-aside,
+.chair-full-body {
+  animation: dtFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sub-kpi-row .sub-kpi-tile:nth-child(2) { animation-delay: 0.05s; }
+.sub-kpi-row .sub-kpi-tile:nth-child(3) { animation-delay: 0.1s; }
+.sub-kpi-row .sub-kpi-tile:nth-child(4) { animation-delay: 0.15s; }
+
+/* Smooth zoom on card photography */
+.sub-prod-card img,
+.sub-staff-card img,
+.gss-card-img img,
+.np-card-media img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sub-prod-card:hover img,
+.sub-staff-card:hover img,
+.gss-card-img:hover img,
+.np-card-media:hover img {
+  transform: scale(1.045);
+}
+
+/* Glowing active indicator & animated underline on nav links */
+.gss-nav-link {
+  position: relative;
+}
+.gss-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #003371, #22d3ee);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s ease;
+}
+.gss-nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Elevated interactive pill sheen & subtle pulse on active section tab */
+.sub-pill {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.sub-pill.is-active {
+  animation: dtGlowPulse 2.8s ease-in-out infinite;
+}
+
+/* Dynamic cyan accent shimmer on section header bar */
+.gss-sheet-bar,
+.gss-short-bar {
+  background: linear-gradient(90deg, #003371, #00b4d8, #22d3ee, #003371);
+  background-size: 200% 100%;
+  animation: dtShimmerLine 6s linear infinite;
+}
+
+/* Crisp tactile button lift */
+.gss-btn {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+.gss-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -12px rgba(0, 51, 113, 0.35);
+}
+.gss-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Respect accessibility motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

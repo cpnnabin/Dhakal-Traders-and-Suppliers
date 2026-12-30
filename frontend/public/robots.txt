@@ -1,0 +1,31 @@
+# Dhakal Traders & Suppliers - Crawler & AI Agent Permissions
+User-agent: *
+Allow: /
+Disallow: /api/auth/
+Disallow: /api/admin/
+
+# AI Search & Assistant Agents (Allowed)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: DeepSeekBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://dhakaltradersandsuppliers.com.np/sitemap.xml
+# AI Context Index: https://dhakaltradersandsuppliers.com.np/llms.txt
+# AI Full Knowledge: https://dhakaltradersandsuppliers.com.np/llms-full.txt

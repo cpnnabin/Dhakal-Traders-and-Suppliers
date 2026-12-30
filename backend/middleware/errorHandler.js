@@ -35,6 +35,16 @@ const errorHandler = (err, req, res, next) => {
     error = new AppError(message, 400);
   }
 
+  // Body too large (express.json / express.urlencoded limit)
+  if (err.type === 'entity.too large' || err.status === 413) {
+    return res.status(413).json({ success: false, message: 'Request body too large.' });
+  }
+
+  // Multer upload errors (bad file type, too large, etc.)
+  if (err.code === 'LIMIT_FILE_SIZE' || err.message && /Only image files/.test(err.message)) {
+    return res.status(400).json({ success: false, message: err.message || 'Invalid upload.' });
+  }
+
   res.status(error.statusCode || 500).json({
     success: false,
     message: error.message || 'Server Error',

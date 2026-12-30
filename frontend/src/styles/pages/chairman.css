@@ -1,0 +1,645 @@
+/* ==========================================================================
+   Executive Chairman Letter (Dark Obsidian + Curved Arc Portrait Layout)
+   ========================================================================== */
+.exec-letter-sec {
+  background: #ffffff;
+}
+
+.exec-letter-card {
+  position: relative;
+  max-width: 1120px;
+  margin: 0 auto;
+  min-height: 620px;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 82% 22%, rgba(0, 180, 216, 0.14) 0%, transparent 45%),
+    linear-gradient(145deg, #0b0e11 0%, #0d1420 55%, #070a0f 100%);
+  color: #f8fafc;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  box-shadow: 0 32px 80px -20px rgba(7, 10, 15, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.exec-brand-mark {
+  position: absolute;
+  top: 26px;
+  right: 30px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.exec-brand-mark img {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 4px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+}
+
+.exec-brand-mark span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+.exec-letter-copy {
+  position: relative;
+  z-index: 3;
+  padding: 48px 36px 46px 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.exec-letter-copy p {
+  margin: 0 0 15px;
+  font-size: 14.8px;
+  line-height: 1.66;
+  color: rgba(248, 250, 252, 0.9);
+  font-weight: 400;
+}
+
+.exec-letter-closing {
+  margin-bottom: 24px !important;
+  color: #ffffff !important;
+}
+
+.exec-signature {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.exec-signature strong {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+}
+
+.exec-signature span {
+  font-size: 14.5px;
+  color: rgba(226, 232, 240, 0.88);
+}
+
+.exec-signature small {
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gss-cyan);
+}
+
+.exec-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+/* Right Sweeping Curved Arc Portrait */
+.exec-portrait-zone {
+  position: relative;
+  min-height: 540px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.exec-arc-ring {
+  position: absolute;
+  right: -210px;
+  bottom: -140px;
+  width: 680px;
+  height: 680px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.34);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.exec-portrait-arc {
+  position: absolute;
+  right: -190px;
+  bottom: -130px;
+  width: 650px;
+  height: 650px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid rgba(255, 255, 255, 0.12);
+  box-shadow: -18px 0 48px rgba(0, 0, 0, 0.55);
+  z-index: 1;
+  background: #172030;
+}
+
+.exec-portrait-arc img {
+  width: 72%;
+  height: 82%;
+  object-fit: cover;
+  object-position: top center;
+  margin-left: 34px;
+  margin-top: 24px;
+  border-radius: 0;
+}
+
+@media (max-width: 980px) {
+  .exec-letter-card {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .exec-letter-copy {
+    padding: 36px 26px 24px;
+  }
+  .exec-brand-mark {
+    top: 18px;
+    right: 18px;
+  }
+  .exec-portrait-zone {
+    min-height: 360px;
+    justify-content: center;
+    padding: 0 20px 30px;
+  }
+  .exec-arc-ring {
+    display: none;
+  }
+  .exec-portrait-arc {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 300px;
+    height: 300px;
+  }
+  .exec-portrait-arc img {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
+}
+
+/* ==========================================================================
+   GSS Overall Visual Polish & Cohesive Palette Alignment
+   ========================================================================== */
+.gss-hero-scrim {
+  background: linear-gradient(100deg, rgba(0, 22, 56, 0.8) 0%, rgba(0, 38, 88, 0.56) 55%, rgba(0, 22, 56, 0.42) 100%) !important;
+}
+
+.gss-stats-card {
+  border-bottom: 4px solid var(--gss-cyan) !important;
+  transition: transform 0.24s var(--gss-ease), box-shadow 0.24s ease;
+}
+
+.gss-stats-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 28px 60px -16px rgba(0, 51, 113, 0.2) !important;
+}
+
+.gss-fab {
+  bottom: 18px !important;
+  right: 18px !important;
+  padding: 10px 18px !important;
+  font-size: 13px !important;
+}
+
+/* Harmonize Chairman Letter dark obsidian with GSS deep midnight navy */
+.exec-letter-card {
+  background:
+    radial-gradient(circle at 82% 24%, rgba(0, 180, 216, 0.18) 0%, transparent 48%),
+    linear-gradient(145deg, #071224 0%, #0a1b34 55%, #040914 100%) !important;
+}
+
+/* Crisp uniform framing across hero, photo cards & gallery */
+.gss-photo-hero-img,
+.gss-hero-bg-img,
+.gss-product-media img,
+.gss-gallery-card img {
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* Elevated subtle border accent on light alternating GSS cards */
+.gss-service-card {
+  border-top: 3px solid transparent;
+}
+
+.gss-service-card:hover {
+  border-top-color: var(--gss-cyan);
+}
+
+/* Clean studio portrait framing inside the Chairman curved arc */
+.exec-portrait-arc {
+  background: #060f1e !important;
+}
+
+.exec-portrait-arc img {
+  width: 74% !important;
+  height: 86% !important;
+  margin-left: 18px !important;
+  margin-top: 10px !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+}
+
+@media (max-width: 980px) {
+  .exec-portrait-arc img {
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+  }
+}
+
+/* ==========================================================================
+   Clean Bright Editorial Chairman Message ("ice-break" GSS-aligned split)
+   ========================================================================== */
+.gss-chair-sec {
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  padding: 84px 0;
+}
+
+.gss-chair-card {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 54px;
+  align-items: center;
+}
+
+.gss-chair-media {
+  position: relative;
+  padding-bottom: 24px;
+}
+
+.gss-chair-offset {
+  position: absolute;
+  top: -14px;
+  left: -14px;
+  right: 26px;
+  bottom: 42px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(0, 180, 216, 0.22) 0%, rgba(0, 51, 113, 0.08) 100%);
+  z-index: 0;
+}
+
+.gss-chair-photo-frame {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 3 / 3.7;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #060f1e;
+  box-shadow: 0 24px 56px -16px rgba(0, 51, 113, 0.24);
+  border: 6px solid #ffffff;
+}
+
+.gss-chair-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.gss-chair-nameplate {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 0;
+  z-index: 2;
+  padding: 13px 18px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--gss-slate-200);
+  box-shadow: 0 14px 32px -10px rgba(0, 51, 113, 0.16);
+  text-align: center;
+}
+
+.gss-chair-nameplate strong {
+  display: block;
+  font-family: var(--gss-serif);
+  font-size: 19px;
+  color: var(--gss-navy);
+  line-height: 1.15;
+}
+
+.gss-chair-nameplate span {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gss-sky-text);
+  letter-spacing: 0.04em;
+}
+
+.gss-chair-body {
+  min-width: 0;
+}
+
+.gss-chair-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--gss-sky-text);
+}
+
+.gss-chair-line {
+  width: 34px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--gss-cyan);
+}
+
+.gss-chair-title {
+  margin: 0 0 18px;
+  font-family: var(--gss-serif);
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: var(--gss-navy);
+}
+
+.gss-chair-quote {
+  margin: 0 0 20px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: var(--gss-sky-soft);
+  border-left: 4px solid var(--gss-cyan);
+  font-family: var(--gss-serif);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.48;
+  color: var(--gss-navy);
+}
+
+.gss-chair-copy p {
+  margin: 0 0 14px;
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: var(--gss-slate-600);
+}
+
+.gss-chair-footer {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--gss-slate-200);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.gss-chair-sig {
+  font-family: var(--gss-serif);
+  font-style: italic;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--gss-navy);
+  line-height: 1.1;
+}
+
+.gss-chair-sign small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--gss-slate-500);
+}
+
+.gss-chair-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 960px) {
+  .gss-chair-card {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .gss-chair-media {
+    max-width: 340px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Full Detailed Chairman Page (`/about-us#chairman`) — Arch Portrait Dossier
+   ========================================================================== */
+.chair-full-sec {
+  background: linear-gradient(180deg, #f4f7fb 0%, #ffffff 100%);
+  scroll-margin-top: calc(var(--gss-header-h) + 8px);
+}
+
+.chair-full-grid {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.chair-full-aside {
+  position: sticky;
+  top: calc(var(--gss-header-h) + 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chair-arch-outer {
+  position: relative;
+  padding: 10px;
+  border-radius: 999px 999px 26px 26px;
+  border: 2px dashed rgba(0, 180, 216, 0.55);
+  background: #ffffff;
+}
+
+.chair-arch-frame {
+  aspect-ratio: 3 / 3.1;
+  border-radius: 999px 999px 18px 18px;
+  overflow: hidden;
+  background: #060f1e;
+  border: 4px solid var(--gss-navy);
+  box-shadow: 0 22px 48px -14px rgba(0, 51, 113, 0.28);
+}
+
+.chair-arch-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  display: block;
+}
+
+.chair-arch-badge {
+  position: absolute;
+  bottom: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--gss-cyan);
+  color: #001e49;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px rgba(0, 180, 216, 0.3);
+}
+
+.chair-dossier {
+  padding: 18px 18px 16px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid var(--gss-slate-200);
+  box-shadow: 0 14px 36px -16px rgba(0, 51, 113, 0.1);
+}
+
+.chair-dossier h3 {
+  margin: 0 0 2px;
+  font-family: var(--gss-serif);
+  font-size: 22px;
+  color: var(--gss-navy);
+  text-align: center;
+}
+
+.chair-dossier-role {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gss-sky-text);
+  text-align: center;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--gss-slate-100);
+}
+
+.chair-dossier-list {
+  margin: 0 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.chair-dossier-list dt {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gss-slate-500);
+  margin-bottom: 2px;
+}
+
+.chair-dossier-list dd {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--gss-navy);
+}
+
+.chair-dossier-list .dt-copy {
+  width: 100%;
+  justify-content: space-between;
+  font-size: 12.5px;
+}
+
+.chair-dossier-list .dt-copy-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chair-dossier-ctas {
+  display: flex;
+  gap: 8px;
+}
+
+.chair-full-body {
+  padding: 36px 40px;
+  border-radius: 28px;
+  background: #ffffff;
+  border: 1px solid var(--gss-slate-200);
+  box-shadow: 0 16px 44px -18px rgba(0, 51, 113, 0.1);
+}
+
+.chair-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 26px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--gss-slate-100);
+}
+
+.chair-kpi-strip > div {
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--gss-slate-50);
+  text-align: center;
+}
+
+.chair-kpi-strip strong {
+  display: block;
+  font-family: var(--gss-serif);
+  font-size: 28px;
+  color: var(--gss-navy);
+  line-height: 1.1;
+}
+
+.chair-kpi-strip span {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gss-sky-text);
+}
+
+.chair-letter-prose p {
+  margin: 0 0 14px;
+  font-size: 15.5px;
+  line-height: 1.78;
+  color: var(--gss-slate-600);
+}
+
+.chair-salutation {
+  font-weight: 700;
+  color: var(--gss-navy) !important;
+  font-size: 16.5px !important;
+}
+
+.chair-detail-block {
+  margin-top: 28px;
+}
+
+.chair-detail-block h4 {
+  margin: 0 0 14px;
+  font-family: var(--gss-serif);
+  font-size: 22px;
+  color: var(--gss-navy);
+}
+
+.chair-detail-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 1020px) {
+  .chair-full-grid, .chair-detail-split { grid-template-columns: 1fr; }
+  .chair-full-aside { position: static; max-width: 360px; margin: 0 auto; width: 100%; }
+  .chair-full-body { padding: 26px 20px; }
+}
+

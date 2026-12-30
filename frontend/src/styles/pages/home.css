@@ -1,0 +1,942 @@
+/* ==========================================================================
+   Hero Section + Overlapping 4-Column White Stats Card (gss.edu.np signature)
+   ========================================================================== */
+.gss-hero-wrap {
+  position: relative;
+  padding-top: var(--gss-header-h);
+  margin-bottom: 72px;
+}
+
+.gss-hero {
+  position: relative;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--gss-navy-deep);
+  color: #ffffff;
+}
+
+.gss-hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.42;
+}
+
+.gss-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(0, 24, 62, 0.9) 0%, rgba(0, 42, 100, 0.65) 55%, rgba(0, 30, 73, 0.35) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, transparent 25%, transparent 72%, rgba(0, 24, 62, 0.72) 100%);
+}
+
+.gss-hero-inner {
+  position: relative;
+  z-index: 2;
+  padding: 64px 0 112px;
+  max-width: 780px;
+}
+
+.gss-hero-title {
+  margin: 0 0 24px;
+  font-family: var(--gss-serif);
+  font-size: clamp(36px, 5.2vw, 64px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.gss-hero-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.gss-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.gss-hero-pill-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.22);
+  color: var(--gss-sky-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+
+.gss-hero-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* Floating 4-Col White Stats Bridge */
+.gss-stats-bridge {
+  position: relative;
+  z-index: 4;
+  margin-top: 0;
+  padding-top: 24px;
+  padding-bottom: 8px;
+}
+
+.gss-stats-card {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--gss-slate-100);
+  border: 1px solid var(--gss-slate-100);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.16);
+}
+
+.gss-stat-cell {
+  background: #ffffff;
+  padding: 26px 20px;
+  text-align: center;
+}
+
+.gss-stat-cell strong {
+  display: block;
+  font-family: var(--gss-serif);
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 700;
+  color: var(--gss-navy);
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.gss-stat-cell span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gss-slate-500);
+}
+
+/* ==========================================================================
+   About Split (Overlapping Rounded Photos + Checklist + Full-width CTA)
+   ========================================================================== */
+.gss-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 470px;
+  gap: 64px;
+  align-items: center;
+}
+
+.gss-photo-overlap {
+  position: relative;
+  min-height: 440px;
+  padding-right: 48px;
+  padding-bottom: 48px;
+}
+
+.gss-photo-overlap img:first-child {
+  width: 88%;
+  height: 360px;
+  object-fit: cover;
+  border-radius: 40px;
+  box-shadow: 0 20px 50px rgba(0, 51, 113, 0.14);
+}
+
+.gss-photo-overlap img:last-child {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 58%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 32px;
+  border: 8px solid #ffffff;
+  box-shadow: 0 22px 50px rgba(0, 30, 73, 0.22);
+}
+
+.gss-checklist {
+  list-style: none;
+  margin: 24px 0 28px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gss-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--gss-slate-600);
+}
+
+.gss-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--gss-sky-soft);
+  color: var(--gss-sky-text);
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   Dark Navy Timur Trade Section (Scholarships 2-col glass style)
+   ========================================================================== */
+.gss-navy-split {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 0.44fr 0.56fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.gss-navy-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.gss-navy-stats strong {
+  display: block;
+  font-family: var(--gss-serif);
+  font-size: 30px;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.gss-navy-stats span {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gss-sky-pale);
+}
+
+.gss-glass-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.gss-glass-card {
+  padding: 26px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+}
+
+.gss-glass-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+
+.gss-glass-card h3 {
+  margin: 0 0 6px;
+  font-family: var(--gss-serif);
+  font-size: 21px;
+  color: #ffffff;
+}
+
+.gss-glass-card p {
+  margin: 0;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+/* ==========================================================================
+   Services Grid (3-col crisp academic cards)
+   ========================================================================== */
+.gss-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.gss-service-card {
+  background: #ffffff;
+  border: 1px solid var(--gss-slate-200);
+  border-radius: 16px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+  transition: transform 0.22s var(--gss-ease), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.gss-service-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 180, 216, 0.45);
+  box-shadow: 0 18px 40px -12px rgba(0, 51, 113, 0.12);
+}
+
+.gss-service-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--gss-sky-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.gss-service-card h3 {
+  margin: 0;
+  font-family: var(--gss-serif);
+  font-size: 21px;
+  color: var(--gss-navy);
+}
+
+.gss-service-card p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--gss-slate-600);
+  flex: 1;
+}
+
+.dt-app a.gss-link-cyan {
+  color: var(--gss-sky-text);
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dt-app a.gss-link-cyan:hover {
+  color: var(--gss-cyan-hover);
+}
+
+/* ==========================================================================
+   Products Catalog (Dark Navy band + Filter Pills + Clean White Cards)
+   ========================================================================== */
+.gss-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.gss-filter-pill {
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.gss-filter-pill:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.gss-filter-pill.is-active {
+  background: var(--gss-cyan);
+  border-color: var(--gss-cyan);
+  color: #001e49;
+  font-weight: 700;
+}
+
+.gss-products-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.gss-product-card {
+  background: #ffffff;
+  color: var(--gss-ink-dark);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.28);
+  transition: transform 0.24s var(--gss-ease);
+}
+
+.gss-product-card:hover {
+  transform: translateY(-5px);
+}
+
+.gss-product-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--gss-navy-deep);
+}
+
+.gss-product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s var(--gss-ease);
+}
+
+.gss-product-card:hover .gss-product-media img {
+  transform: scale(1.06);
+}
+
+.gss-product-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--gss-sky-text);
+}
+
+.gss-product-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.gss-product-body h3 {
+  margin: 0;
+  font-family: var(--gss-serif);
+  font-size: 22px;
+  color: var(--gss-navy);
+}
+
+.gss-product-sub {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gss-sky-text);
+  margin-bottom: 14px;
+}
+
+.gss-product-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Founder Spotlight (matches GSS Alumni horizontal rounded-[36px] card)
+   ========================================================================== */
+.gss-founder-card {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 36px;
+  border-radius: 36px;
+  background: #ffffff;
+  border: 1px solid var(--gss-slate-200);
+  box-shadow: 0 20px 56px -14px rgba(0, 51, 113, 0.12);
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.gss-founder-portrait {
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 26px;
+  border: 8px solid var(--gss-slate-50);
+  box-shadow: 0 12px 28px rgba(0, 30, 73, 0.12);
+  margin-bottom: 16px;
+}
+
+.gss-founder-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--gss-slate-50);
+  border: 1px solid var(--gss-slate-200);
+  font-size: 13px;
+}
+
+.gss-founder-meta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gss-founder-meta-row small {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gss-slate-500);
+}
+
+.gss-founder-meta-row .dt-copy {
+  flex-wrap: wrap;
+}
+
+.gss-founder-meta-row .dt-copy-text {
+  white-space: normal;
+  word-break: break-all;
+}
+
+.gss-founder-name {
+  margin: 0 0 4px;
+  font-family: var(--gss-serif);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--gss-navy);
+}
+
+.gss-founder-role {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--gss-sky-text);
+  margin-bottom: 14px;
+}
+
+.gss-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--gss-slate-200);
+}
+
+.gss-tab {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--gss-slate-200);
+  background: var(--gss-slate-50);
+  color: var(--gss-ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gss-tab.is-active {
+  background: var(--gss-navy);
+  border-color: var(--gss-navy);
+  color: #ffffff;
+}
+
+.gss-quote {
+  margin: 14px 0;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--gss-sky-soft);
+  border-left: 4px solid var(--gss-cyan);
+  font-family: var(--gss-serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--gss-navy);
+}
+
+.gss-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gss-mini-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--gss-slate-50);
+  border: 1px solid var(--gss-slate-200);
+}
+
+.gss-mini-card strong {
+  display: block;
+  margin: 4px 0;
+  color: var(--gss-navy);
+}
+
+.gss-mini-card p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--gss-slate-600);
+}
+
+/* ==========================================================================
+   Gallery (Dark Navy cards + crisp captions)
+   ========================================================================== */
+.gss-gallery-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.gss-gallery-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--gss-navy-deep);
+  padding: 0;
+  cursor: pointer;
+  aspect-ratio: 4 / 3;
+  text-align: left;
+}
+
+.gss-gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--gss-ease);
+}
+
+.gss-gallery-card:hover img {
+  transform: scale(1.06);
+}
+
+.gss-gallery-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 42%, rgba(0, 20, 52, 0.92) 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 18px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.gss-video-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.gss-video-frame {
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.gss-video-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.gss-video-meta {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gss-video-meta strong {
+  color: #ffffff;
+  font-size: 14.5px;
+}
+
+.dt-app .gss-video-meta a {
+  color: var(--gss-sky-light);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   FAQ Accordion Pills (matches gss.edu.np)
+   ========================================================================== */
+.gss-faq-list {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gss-faq-item {
+  border-radius: 16px;
+  border: 1px solid var(--gss-slate-200);
+  background: rgba(248, 250, 252, 0.85);
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gss-faq-item.is-open {
+  border-color: rgba(0, 51, 113, 0.3);
+  background: #ffffff;
+  box-shadow: 0 12px 30px -12px rgba(0, 51, 113, 0.12);
+}
+
+.gss-faq-trigger {
+  width: 100%;
+  padding: 20px 24px;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--gss-serif);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--gss-navy);
+}
+
+.gss-faq-chevron {
+  font-size: 18px;
+  color: var(--gss-sky-text);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.gss-faq-item.is-open .gss-faq-chevron {
+  transform: rotate(180deg);
+}
+
+.gss-faq-answer {
+  padding: 0 24px 20px;
+  font-size: 15px;
+  color: var(--gss-slate-600);
+  line-height: 1.7;
+}
+
+/* ==========================================================================
+   Location & Contact
+   ========================================================================== */
+.gss-location-card {
+  border-radius: 20px;
+  border: 1px solid rgba(217, 227, 242, 0.9);
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(16, 42, 86, 0.06);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+}
+
+.gss-map-frame {
+  min-height: 380px;
+  background: var(--gss-slate-100);
+}
+
+.gss-map-frame iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  border: 0;
+  display: block;
+}
+
+.gss-location-details {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  justify-content: center;
+}
+
+.gss-contact-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.gss-contact-card {
+  background: #ffffff;
+  border: 1px solid var(--gss-slate-200);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 14px 36px -12px rgba(0, 51, 113, 0.1);
+}
+
+.gss-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.gss-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.gss-field label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gss-ink);
+}
+
+.gss-input,
+.gss-select,
+.gss-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--gss-slate-200);
+  background: var(--gss-slate-50);
+  color: var(--gss-ink-dark);
+  font-size: 14.5px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.gss-input:focus,
+.gss-select:focus,
+.gss-textarea:focus {
+  background: #ffffff;
+  border-color: var(--gss-navy);
+  box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.18);
+}
+
+.gss-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.gss-alert {
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.gss-alert--success {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.gss-alert--error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+.gss-order-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--gss-sky-soft);
+  color: var(--gss-navy);
+  font-size: 13.5px;
+  margin-bottom: 16px;
+}
+
+/* Modal / Lightbox */
+.dt-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(0, 24, 62, 0.82);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.dt-modal {
+  position: relative;
+  background: #ffffff;
+  border-radius: 20px;
+  max-width: 560px;
+  width: 100%;
+  overflow: hidden;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.3);
+}
+
+.dt-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 30, 73, 0.82);
+  color: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.dt-lightbox-box {
+  max-width: 900px;
+  width: 100%;
+  text-align: center;
+  color: #ffffff;
+}
+
+.dt-lightbox-box img {
+  margin: 0 auto;
+  max-height: 75vh;
+  border-radius: 14px;
+}
+
+.dt-lightbox-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.dt-lightbox-nav--prev { left: 20px; }
+.dt-lightbox-nav--next { right: 20px; }
+

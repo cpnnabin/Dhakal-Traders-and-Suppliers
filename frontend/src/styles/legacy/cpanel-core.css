@@ -1,0 +1,550 @@
+/* ==========================================================================
+   Inventory cPanel Admin Screen (`/cpanel`)
+   ========================================================================== */
+.gss-cpanel-gate {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(155deg, var(--gss-navy) 0%, var(--gss-navy-deep) 100%);
+  padding: 24px;
+}
+
+.gss-cpanel-gate-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 40px 36px;
+  max-width: 460px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
+}
+
+.gss-cpanel {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+  background: var(--gss-slate-50);
+}
+
+.gss-cpanel-side {
+  background: linear-gradient(180deg, var(--gss-navy) 0%, var(--gss-navy-deep) 100%);
+  color: #ffffff;
+  padding: 22px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.gss-cpanel-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+}
+
+.gss-cpanel-brand img {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 2px;
+}
+
+.gss-cpanel-brand strong {
+  display: block;
+  font-family: var(--gss-serif);
+  font-size: 18px;
+  line-height: 1.1;
+}
+
+.gss-cpanel-brand span {
+  font-size: 11px;
+  color: var(--gss-sky-pale);
+}
+
+.gss-cpanel-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gss-cpanel-tab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.gss-cpanel-tab:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.gss-cpanel-tab.is-active {
+  background: var(--gss-cyan);
+  color: #001e49;
+  font-weight: 700;
+}
+
+.gss-cpanel-side-foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.gss-cpanel-user strong { display: block; font-size: 13.5px; }
+.gss-cpanel-user span { display: block; font-size: 11.5px; color: rgba(255, 255, 255, 0.65); overflow: hidden; text-overflow: ellipsis; }
+
+.gss-cpanel-main {
+  padding: 28px 32px;
+  min-width: 0;
+}
+
+.gss-cpanel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.gss-cpanel-top h1 {
+  margin: 0 0 4px;
+  font-family: var(--gss-serif);
+  font-size: 30px;
+  color: var(--gss-navy);
+}
+
+.gss-cpanel-top p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--gss-slate-500);
+}
+
+.gss-cpanel-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.gss-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.gss-kpi-card {
+  background: #ffffff;
+  border: 1px solid var(--gss-slate-200);
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.gss-kpi-card span {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gss-slate-500);
+}
+
+.gss-kpi-card strong {
+  display: block;
+  font-family: var(--gss-serif);
+  font-size: 28px;
+  color: var(--gss-navy);
+  margin: 6px 0 4px;
+}
+
+.gss-kpi-card small {
+  font-size: 12.5px;
+  color: var(--gss-slate-500);
+}
+
+.gss-kpi-card--cyan { border-top: 4px solid var(--gss-cyan); }
+.gss-kpi-card--navy { border-top: 4px solid var(--gss-navy); }
+
+.gss-cpanel-grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.gss-cpanel-card {
+  background: #ffffff;
+  border: 1px solid var(--gss-slate-200);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+}
+
+.gss-cpanel-card h3 {
+  margin: 0 0 14px;
+  font-family: var(--gss-serif);
+  font-size: 21px;
+  color: var(--gss-navy);
+}
+
+.gss-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.gss-card-head h3 { margin: 0; }
+
+.gss-table-wrap { width: 100%; overflow-x: auto; }
+
+.gss-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.gss-table th,
+.gss-table td {
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--gss-slate-100);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.gss-table th {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gss-slate-500);
+  background: var(--gss-slate-50);
+}
+
+.gss-cp-thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.gss-cp-input {
+  width: 96px;
+  padding: 6px 8px;
+  border: 1px solid var(--gss-slate-200);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.gss-cp-input--sm { width: 72px; text-align: center; }
+.gss-cp-input--xs { width: 64px; }
+
+.gss-cp-stock-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.gss-cp-stock-edit button {
+  padding: 5px 7px;
+  border-radius: 7px;
+  border: 1px solid var(--gss-slate-200);
+  background: var(--gss-slate-50);
+  color: var(--gss-navy);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gss-pill-tag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.gss-pill-tag.is-blue { background: #e0f2fe; color: #075985; }
+.gss-pill-tag.is-green { background: #dcfce7; color: #166534; }
+.gss-pill-tag.is-amber { background: #fef3c7; color: #92400e; }
+.gss-pill-tag.is-red { background: #fee2e2; color: #991b1b; }
+
+.gss-segmented {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--gss-slate-100);
+  gap: 3px;
+}
+
+.gss-segmented button {
+  border: none;
+  background: transparent;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gss-slate-600);
+  cursor: pointer;
+}
+
+.gss-segmented button.is-active {
+  background: var(--gss-navy);
+  color: #ffffff;
+}
+
+.gss-order-line {
+  display: grid;
+  grid-template-columns: 2fr 0.7fr 0.9fr auto;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.gss-cp-preview {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--gss-slate-50);
+  border: 1px solid var(--gss-cyan);
+}
+
+.gss-cp-preview h4 {
+  margin: 0 0 8px;
+  color: var(--gss-navy);
+}
+
+.gss-cp-preview ul {
+  margin: 0 0 12px;
+  padding-left: 20px;
+  font-size: 13.5px;
+}
+
+.gss-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gss-msg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gss-msg-item {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--gss-slate-200);
+  background: var(--gss-slate-50);
+}
+
+.gss-muted {
+  color: var(--gss-slate-500);
+  font-size: 14px;
+}
+
+@media (max-width: 960px) {
+  .gss-cpanel { grid-template-columns: 1fr; }
+  .gss-cpanel-side { position: static; height: auto; }
+  .gss-kpi-grid, .gss-cpanel-grid2 { grid-template-columns: 1fr; }
+  .gss-order-line { grid-template-columns: 1fr; }
+  .gss-cart-pill-label { display: none; }
+}
+
+/* ==========================================================================
+   CRM Kanban Pipeline, Tags, Quick Replies & Activity Timeline
+   ========================================================================== */
+.gss-crm-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  background: var(--gss-slate-50);
+  border: 1px solid var(--gss-slate-200);
+}
+
+.gss-kanban {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(205px, 1fr));
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.gss-kanban-col {
+  background: var(--gss-slate-50);
+  border: 1px solid var(--gss-slate-200);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+}
+
+.gss-kanban-head {
+  padding: 10px 12px;
+  border-top: 4px solid var(--gss-navy);
+  border-bottom: 1px solid var(--gss-slate-200);
+  background: #ffffff;
+  border-radius: 12px 12px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gss-kanban-head strong {
+  font-size: 13px;
+  color: var(--gss-navy);
+}
+
+.gss-kanban-head span {
+  font-size: 11.5px;
+  color: var(--gss-slate-500);
+  font-weight: 600;
+}
+
+.gss-kanban-list {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.gss-deal-card {
+  background: #ffffff;
+  border: 1px solid var(--gss-slate-200);
+  border-radius: 12px;
+  padding: 11px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.gss-deal-title {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--gss-navy);
+  margin-bottom: 3px;
+}
+
+.gss-deal-meta,
+.gss-deal-prod {
+  font-size: 11.5px;
+  color: var(--gss-slate-500);
+  margin-bottom: 3px;
+}
+
+.gss-deal-val {
+  font-family: var(--gss-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gss-ink);
+  margin-top: 4px;
+}
+
+.gss-deal-actions {
+  display: flex;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.gss-deal-linked {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #166534;
+}
+
+.gss-kanban-empty {
+  text-align: center;
+  padding: 20px 8px;
+  font-size: 12px;
+  color: var(--gss-slate-500);
+}
+
+.gss-crm-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.gss-crm-tag button {
+  background: rgba(255, 255, 255, 0.25);
+  border: none;
+  color: #ffffff;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.gss-qr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gss-msg-item.is-unread {
+  border-left: 4px solid var(--gss-cyan);
+  background: #f0f9ff;
+}
+
+.gss-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gss-timeline-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 13.5px;
+}
+
+.gss-timeline-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gss-cyan);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 960px) {
+  .gss-qr-grid { grid-template-columns: 1fr; }
+}
+

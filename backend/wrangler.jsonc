@@ -1,0 +1,21 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "dhakaltraders-api",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dhakaltraders",
+      "database_id": "13dfcceb-31a2-4c68-a040-c1dbf1f34d4c",
+      "migrations_dir": "../migrations"
+    }
+  ],
+  "vars": {
+    "SITE_ORIGIN": "https://dhakaltradersandsuppliers.com.np",
+    "ALLOWED_ORIGINS": "https://dhakaltradersandsuppliers.com.np,https://dhakaltradersmern.pages.dev,https://dhakaltraders-admin.pages.dev,https://admin.dhakaltradersandsuppliers.com.np,http://localhost:5173,http://localhost:5174"
+  }
+}
