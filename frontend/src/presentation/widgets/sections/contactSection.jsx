@@ -65,20 +65,24 @@ export default function ContactSection({
   return (
     <section className="gss-section gss-section--soft" id="contact">
       <div className="gss-container">
-        <div className="gss-contact-grid">
-          <Reveal>
+        <Reveal>
+          <div className="gss-head gss-head--center">
             <span className="gss-eyebrow">{t('सम्पर्क गर्नुहोस्', 'Get in Touch')}</span>
             <h2 className="gss-h2">{t('सोधपुछ तथा कोटेशन', 'Send an Inquiry')}</h2>
-            <p className="gss-sub" style={{ marginBottom: 28 }}>
+            <p className="gss-sub">
               {t(
                 'थोक अर्डर, टिमुर खरिद बिक्री वा सामान्य जानकारीका लागि सन्देश पठाउनुहोस्।',
                 'Reach out for wholesale pricing, seasonal Timur lots, or general trade support.',
               )}
             </p>
+          </div>
+        </Reveal>
 
+        <div className="gss-contact-grid">
+          <Reveal>
             <div className="gss-founder-meta" style={{ padding: 20, gap: 14 }}>
               <div className="gss-founder-meta-row">
-                <small>{t('प्रोपाइटर', 'Proprietor')}</small>
+                <small>{t('प्रोप्राइटर', 'Proprietor')}</small>
                 <strong style={{ color: '#003371' }}>
                   {t('दिपक शर्मा', 'Dipak Sharma')}
                 </strong>

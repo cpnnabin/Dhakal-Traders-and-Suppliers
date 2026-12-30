@@ -19,6 +19,12 @@ export default function LocationSection({ brand, lang }) {
             <h2 className="gss-h2">
               {t(brand.locationHeadingNe || 'बागचौर, सल्यानमा भेट्नुहोस्', brand.locationHeadingEn || 'Find Us in Bagchaur, Salyan')}
             </h2>
+            <p className="gss-sub">
+              {t(
+                'प्रत्यक्ष भेटघाट, थोक खरिद तथा जडीबुटी संकलनका लागि हाम्रो मुख्य कार्यालय।',
+                'Visit our main collection center and store in Bagchaur Municipality–9, Bathan, Salyan.',
+              )}
+            </p>
           </div>
         </Reveal>
 

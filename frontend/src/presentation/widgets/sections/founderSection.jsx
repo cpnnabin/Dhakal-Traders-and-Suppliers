@@ -24,6 +24,26 @@ export default function FounderSection({ owner, lang, navigateTo }) {
     <section className="gss-section gss-chair-sec" id="founder">
       <div className="gss-container">
         <Reveal>
+          <div className="gss-head gss-head--center">
+            <span className="gss-eyebrow">
+              {t(`${owner.roleNe || 'प्रोप्राइटर'}को सन्देश`, `Message from ${owner.roleEn || 'Proprietor'}`)}
+            </span>
+            <h2 className="gss-h2">
+              {t(
+                'वि.सं. २०६२ देखि सल्यानको विश्वास र गुणस्तरको सेतु',
+                'Two Decades of Trust, Quality & Farmer Partnership',
+              )}
+            </h2>
+            <p className="gss-sub">
+              {t(
+                'इमान्दारिता, स्वच्छ तौल र किसानमैत्री मूल्यमा आधारित ढकाल ट्रेडर्सको नेतृत्व सन्देश।',
+                'Reflections on honest weighing, fair farmer pricing, and two decades of dedicated service.',
+              )}
+            </p>
+          </div>
+        </Reveal>
+
+        <Reveal>
           <div className="gss-chair-card">
             {/* Left Clean Studio Portrait with Offset Cyan Accent */}
             <div className="gss-chair-media">
@@ -39,18 +59,6 @@ export default function FounderSection({ owner, lang, navigateTo }) {
 
             {/* Right Airy Editorial Letter */}
             <div className="gss-chair-body">
-              <div className="gss-chair-eyebrow">
-                <span className="gss-chair-line" aria-hidden="true" />
-                <span>{t(`${owner.roleNe || 'प्रोप्राइटर'}को सन्देश`, `Message from ${owner.roleEn || 'Proprietor'}`)}</span>
-              </div>
-
-              <h2 className="gss-chair-title">
-                {t(
-                  'वि.सं. २०६२ देखि सल्यानको विश्वास र गुणस्तरको सेतु',
-                  'Two Decades of Trust, Quality & Farmer Partnership',
-                )}
-              </h2>
-
               <blockquote className="gss-chair-quote">
                 {primaryQuote.startsWith('“') ? primaryQuote : `“${primaryQuote}”`}
               </blockquote>

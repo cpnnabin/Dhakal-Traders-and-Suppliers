@@ -88,6 +88,12 @@ export default function FannedCarouselSection({ lang, navigateTo, slides: propSl
           <h2 className="gss-h2 gss-h2--light">
             {t('सल्यानको आधुनिक संकलन र आपूर्ति केन्द्र', 'Inside Dhakal Traders Hub')}
           </h2>
+          <p className="gss-sub gss-sub--light">
+            {t(
+              'संकलन, ग्रेडिङ, भण्डारण, थोक स्टोर र ढुवानी सेवाको झलक।',
+              'A closer look at our collection hub, grading, storage, retail mart, and dispatch.',
+            )}
+          </p>
         </div>
       </div>
 

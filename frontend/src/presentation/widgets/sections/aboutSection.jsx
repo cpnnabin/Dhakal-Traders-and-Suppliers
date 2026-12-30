@@ -12,8 +12,25 @@ export default function AboutSection({ brand, about, paragraphs, cards, lang }) 
   const t = (ne, en) => (lang === 'en' ? en : ne);
 
   return (
-    <section className="gss-section" id="about" style={{ paddingTop: 44 }}>
+    <section className="gss-section" id="about" style={{ paddingTop: 52 }}>
       <div className="gss-container">
+        <Reveal>
+          <div className="gss-head gss-head--center">
+            <span className="gss-eyebrow">
+              {t(about?.eyebrowNe || 'हाम्रो कथा', about?.eyebrowEn || 'Our Heritage')}
+            </span>
+            <h2 className="gss-h2">
+              {t(about?.headingNe || 'ढकाल ट्रेडर्स एण्ड सप्लायर्स', about?.headingEn || 'About Dhakal Traders & Suppliers')}
+            </h2>
+            <p className="gss-sub">
+              {t(
+                'बागचौर नगरपालिका–९, बथान, सल्यानमा दर्ता भई वि.सं. २०६२ देखि किसान र उपभोक्ताको निरन्तर सेवामा।',
+                'Registered in Bagchaur Municipality–9, Bathan, Salyan — serving farmers and families across Nepal since 2062 B.S.',
+              )}
+            </p>
+          </div>
+        </Reveal>
+
         <div className="gss-split">
           <Reveal>
             <div className="gss-photo-overlap">
@@ -31,12 +48,6 @@ export default function AboutSection({ brand, about, paragraphs, cards, lang }) 
           </Reveal>
 
           <Reveal delayMs={80}>
-            <span className="gss-eyebrow">
-              {t(about?.eyebrowNe || 'हाम्रो कथा', about?.eyebrowEn || 'Our Heritage')}
-            </span>
-            <h2 className="gss-h2">
-              {t(about?.headingNe || 'ढकाल ट्रेडर्स एण्ड सप्लायर्स', about?.headingEn || 'About Dhakal Traders & Suppliers')}
-            </h2>
             <RichText
               as="div"
               className="gss-sub"

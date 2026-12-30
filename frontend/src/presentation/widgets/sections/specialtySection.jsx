@@ -75,8 +75,8 @@ export default function SpecialtySection({ lang, specialty, onOrderTimur, naviga
   return (
     <section className="gss-section gss-section--navy" id="timur">
       <div className="gss-container">
-        <div className="gss-navy-split">
-          <Reveal>
+        <Reveal>
+          <div className="gss-head gss-head--center">
             <span className="gss-eyebrow gss-eyebrow--light">
               {t(specialty?.eyebrowNe || 'हाम्रो विशेषता', specialty?.eyebrowEn || 'Flagship Specialty')}
             </span>
@@ -86,13 +86,17 @@ export default function SpecialtySection({ lang, specialty, onOrderTimur, naviga
             <RichText
               as="div"
               className="gss-sub gss-sub--light"
-              style={{ marginBottom: 26 }}
               text={t(
                 specialty?.descNe || 'Zanthoxylum armatum — नेपालको बहुमूल्य जडीबुटी। हामी स्थानीय किसानलाई उचित मूल्य दिलाउँदै थोक खरिद, प्रशोधन र ढुवानी सेवा प्रदान गर्छौं।',
                 specialty?.descEn || 'Zanthoxylum armatum — prized for its bold aroma and medicinal value. We guarantee fair farm-gate pricing, grading, and dependable wholesale delivery.',
               )}
             />
-            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
+          </div>
+        </Reveal>
+
+        <div className="gss-navy-split">
+          <Reveal>
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center', marginBottom: 24 }}>
               <button type="button" className="gss-btn gss-btn--cyan" onClick={handleOrder}>
                 {t('टिमुर कोटेशन माग्नुहोस् →', 'Request Timur Quote →')}
               </button>

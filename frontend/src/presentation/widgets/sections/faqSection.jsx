@@ -47,6 +47,12 @@ export default function FaqSection({ lang, faqs: propFaqs }) {
             <h2 className="gss-h2">
               {t('धेरै सोधिने प्रश्नहरू', 'Frequently Asked Questions')}
             </h2>
+            <p className="gss-sub">
+              {t(
+                'थोक अर्डर, ढुवानी, किसान संकलन र हाम्रो सेवाबारे प्रमुख जानकारी।',
+                'Quick answers about wholesale orders, dispatch, farmer sourcing, and our hub.',
+              )}
+            </p>
           </div>
         </Reveal>
 

@@ -238,8 +238,12 @@ export function HomeSectionsTab({ wvm, showToast }) {
                 </div>
                 <ImageUploader label="Upload Hero Background" value={hero.bgImage} onUpload={(file) => wvm.uploadImage(file)} onUploaded={(url) => setHero((h) => ({ ...h, bgImage: url }))} />
                 <label className="gss-field">
-                  <span>Or Paste Background URL</span>
-                  <input className="gss-input" value={hero.bgImage || ''} onChange={(e) => setHero((h) => ({ ...h, bgImage: e.target.value }))} />
+                  <span>Or Paste Background Image URL</span>
+                  <input className="gss-input" placeholder="/images/... or https://..." value={hero.bgImage || ''} onChange={(e) => setHero((h) => ({ ...h, bgImage: e.target.value }))} />
+                </label>
+                <label className="gss-field">
+                  <span>Optional Background Video URL (.mp4 / .webm)</span>
+                  <input className="gss-input" placeholder="https://.../video.mp4 (autoplays muted)" value={hero.bgVideo || ''} onChange={(e) => setHero((h) => ({ ...h, bgVideo: e.target.value }))} />
                 </label>
               </div>
               <div className="adm-lang-grid">
