@@ -59,6 +59,9 @@ export default function SectionSubPagesScreen({
   useEffect(() => {
     if (!wvm.websiteData) wvm.loadWebsiteData();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (section === 'about' && subPage === 'chairman') {
+      document.title = 'प्रोप्राइटर दिपक शर्माको भनाइ | Message from Dipak Sharma';
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [section, subPage]);
 

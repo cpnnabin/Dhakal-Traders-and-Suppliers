@@ -55,14 +55,15 @@ const STATIC_ROUTE_META = {
       '</main>',
   },
   '/chairman': {
-    title: 'दिपक शर्मा (Dipak Sharma), Bathan, Salyan',
+    title: 'प्रोप्राइटर दिपक शर्माको भनाइ | Message from Dipak Sharma',
     description:
-      'सल्यानको बागचौर नगरपालिका–९, बथानमा जन्मिएका दिपक शर्मा कृषि उद्यमी, समाजसेवी तथा ढकाल ट्रेडर्स एण्ड सप्लायर्सका प्रोप्राइटर हुन्।',
+      '“व्यवसायको वास्तविक सफलता नाफामा मात्र होइन, ग्राहकको विश्वास र समाजको सम्मानमा निहित हुन्छ।” — दिपक शर्मा, प्रोप्राइटर, ढकाल ट्रेडर्स एण्ड सप्लायर्स, बागचौर–९, बथान, सल्यान।',
     image: `${SITE_ORIGIN}/images/dipak-sharma.jpg`,
-    type: 'profile',
+    type: 'article',
     bodyHtml:
       '<main>' +
-      '<h1>दिपक शर्मा (Dipak Sharma), Bathan, Salyan</h1>' +
+      '<h1>प्रोप्राइटर दिपक शर्माको भनाइ | Message from Dipak Sharma</h1>' +
+      '<blockquote>“व्यवसायको वास्तविक सफलता नाफामा मात्र होइन, ग्राहकको विश्वास र समाजको सम्मानमा निहित हुन्छ।”</blockquote>' +
       '<p>सल्यानको बागचौर नगरपालिका–९, बथानमा जन्मिएका दिपक शर्मा कृषि उद्यमी, समाजसेवी तथा ढकाल ट्रेडर्स एण्ड सप्लायर्सका प्रोप्राइटर हुन्।</p>' +
       `<img src="${SITE_ORIGIN}/images/dipak-sharma.jpg" alt="दिपक शर्मा (Dipak Sharma), प्रोप्राइटर, ढकाल ट्रेडर्स एण्ड सप्लायर्स, बथान, सल्यान" />` +
       '<p>सम्पर्क: +977-9857823400 · dipak.sharma@dhakaltradersandsuppliers.com.np</p>' +
@@ -221,7 +222,7 @@ const STATIC_ROUTE_META = {
   '/about-us/staff': {
     title: 'Our Staff & Leadership | Dhakal Traders, Bathan, Salyan',
     description:
-      'Meet the founder Dipak Sharma and dedicated team behind Dhakal Traders and Suppliers in Bagchaur-9, Bathan, Salyan.',
+      'Meet Proprietor Dipak Sharma and the dedicated team behind Dhakal Traders and Suppliers in Bagchaur-9, Bathan, Salyan.',
     image: `${SITE_ORIGIN}/images/dipak-sharma.jpg`,
     type: 'website',
     bodyHtml:
